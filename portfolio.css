@@ -37,8 +37,8 @@ button:focus-visible,a:focus-visible { outline:2px solid var(--ink); outline-off
 .hero-popover p { margin:5px 6px; }
 .footer { bottom:clamp(16px,2.8svh,32px); z-index:20; font-family:"Inter",Arial,sans-serif; font-weight:500; }
 .probe { position:fixed; height:var(--H); visibility:hidden; }
-.shelf { position:absolute; inset-inline:0; top:calc(var(--cy) - var(--H)/2 - 44px); height:calc(var(--H) + 88px); perspective:1400px; perspective-origin:50% 50%; z-index:10; touch-action:pan-y; }
-.stage,.product { position:absolute; width:0; height:0; transform-style:preserve-3d; }
+.shelf { position:absolute; inset-inline:0; top:calc(var(--cy) - var(--H)/2 - 44px); height:calc(var(--H) + 88px); z-index:10; touch-action:pan-y; }
+.stage,.product { position:absolute; width:0; height:0; }
 .stage { left:50%; top:50%; }
 .product-button { position:absolute; top:calc(var(--H)/-2); left:50%; width:var(--hit); height:var(--H); transform:translateX(-50%); display:grid; place-items:center; }
 .product-button img { width:var(--art); height:100%; object-fit:contain; filter:brightness(var(--light,1)); pointer-events:none; -webkit-user-drag:none; -webkit-box-reflect:below -1px linear-gradient(transparent 83%,rgba(255,255,255,.25)); }

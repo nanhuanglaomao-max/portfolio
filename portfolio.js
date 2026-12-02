@@ -113,14 +113,18 @@ function renderShelf(dt,hovered) {
     const slot = Math.abs(u) / 2;
     const cell = Math.floor(slot);
     const screenOffset = Math.sign(u) * (screenX[cell] + (screenX[cell + 1] - screenX[cell]) * (slot - cell));
-    if (Math.abs(screenOffset) <= W / 2 + H * .17 && !product.image.hasAttribute('src')) {
+    if (Math.abs(screenOffset) <= W / 2 + H * .35 && !product.image.hasAttribute('src')) {
       product.image.src = product.item.src;
     }
     const x = screenOffset * k;
     const z = P * (1 - k) + open * H * .09;
     const y = (H * .27 * (1 - sc) - product.lift * H * .045) * k;
     const rotate = Math.sign(u) * Math.min(1,Math.abs(u) / range) * 24 * (1 - open);
-    product.node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,' + z + 'px) rotateY(' + rotate + 'deg) scale(' + (1 + open * .09) + ')';
+    // Project onto the screen before painting so reflected images stay in one plane.
+    const projection = P / (P - z);
+    const size = projection * (1 + open * .09);
+    const width = size * Math.cos(rotate * Math.PI / 180);
+    product.node.style.transform = `translate(${x * projection}px,${y * projection}px) scale(${width},${size})`;
     product.node.style.zIndex = Math.round(3000 + z);
     product.node.style.setProperty('--light',1 - (1 - sc) * .29);
   }
